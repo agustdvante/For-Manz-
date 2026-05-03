@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Manz 🤍</title>
+
+<link rel="icon" href="icon.jpg">
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Luckiest+Guy&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Fredoka', sans-serif;
+color:#5a4636;
+overflow-x:hidden;
+scroll-behavior:smooth;
+}
+
+/* BACKGROUNDS */
+.bg1, .bg2{
+position:fixed;
+width:100%;
+height:100%;
+background-position:center;
+background-size:cover;
+background-repeat:no-repeat;
+z-index:-2;
+transition:1s;
+}
+
+.bg1{ background:url("background.jpg"); }
+.bg2{ background:url("background2.jpg"); opacity:0; }
+
+/* INTRO */
+#intro1, #intro2{
+position:fixed;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:rgba(245,239,230,0.6);
+backdrop-filter:blur(6px);
+z-index:999;
+text-align:center;
+padding:20px;
+}
+
+#intro1 h1{
+font-family:'Luckiest Guy', cursive;
+font-size:110px;
+color:#fff;
+text-shadow:
+0 4px 0 #d8c3a5,
+0 8px 15px rgba(0,0,0,0.5),
+0 0 15px rgba(255,255,255,0.8);
+}
+
+#intro2{ display:none; }
+
+button{
+margin-top:25px;
+padding:12px 30px;
+background:#d8c3a5;
+border:none;
+border-radius:15px;
+cursor:pointer;
+font-weight:600;
+}
+
+/* NAV */
+#nav{
+position:fixed;
+bottom:20px;
+right:20px;
+background:rgba(255,255,255,0.85);
+padding:10px;
+border-radius:20px;
+display:none;
+flex-direction:column;
+gap:6px;
+box-shadow:0 4px 15px rgba(0,0,0,0.2);
+z-index:2000;
+}
+
+#nav a{
+text-decoration:none;
+color:#5a4636;
+font-size:13px;
+}
+
+/* SITE */
+#site{ display:none; }
+
+/* SECTION */
+section{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+/* BOX */
+.box{
+position:relative;
+background:rgba(255,255,255,0.9);
+padding:30px;
+border-radius:20px;
+max-width:650px;
+text-align:center;
+box-shadow:0 6px 30px rgba(0,0,0,0.15);
+}
+
+/* CUTOUTS */
+.cutouts{
+position:absolute;
+width:100%;
+height:100%;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+.cutout{
+position:absolute;
+width:90px;
+opacity:0.7;
+}
+
+.c1{ top:-25px; left:-25px;}
+.c2{ top:10%; right:-30px;}
+.c3{ bottom:-30px; left:10%;}
+.c4{ bottom:5%; right:-20px;}
+.c5{ top:40%; left:-35px;}
+
+/* GALLERY */
+.gallery{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+justify-content:center;
+}
+
+.imgBox{
+position:relative;
+}
+
+.imgBox img{
+width:150px;
+border-radius:10px;
+cursor:pointer;
+transition:0.3s;
+}
+
+/* blur others */
+.gallery:hover img{
+filter:blur(3px);
+opacity:0.5;
+}
+
+.imgBox:hover img{
+filter:blur(0);
+opacity:1;
+transform:scale(1.1);
+}
+
+/* HOVER NOTE */
+.hoverNote{
+position:absolute;
+top:5px;
+left:5px;
+background:#f5efe6;
+padding:8px 10px;
+border-radius:8px;
+font-size:12px;
+max-width:130px;
+display:none;
+box-shadow:2px 2px 10px rgba(0,0,0,0.2);
+transform:rotate(-3deg);
+}
+
+.imgBox:hover .hoverNote{
+display:block;
+}
+
+/* OVERLAY */
+#overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:3000;
+}
+
+#overlay img{
+max-width:80%;
+max-height:70%;
+border-radius:15px;
+}
+
+#overlayText{
+margin-top:-70px;
+background:#f5efe6;
+padding:12px;
+border-radius:10px;
+max-width:300px;
+text-align:center;
+transform:rotate(-2deg);
+}
+
+/* MESSAGE BUTTONS */
+.music-btns{
+margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg1"></div>
+<div class="bg2" id="bg2"></div>
+
+<!-- INTRO 1 -->
+<div id="intro1">
+<h1>Manz</h1>
+<button onclick="goIntro2()">Enter</button>
+</div>
+
+<!-- INTRO 2 -->
+<div id="intro2">
+<p>To manz, my best friend, I love you and miss you a lot, here's a small digital gift 🤍</p>
+<button onclick="enterSite()">Continue</button>
+</div>
+
+<!-- NAV -->
+<div id="nav">
+<a href="#about">About</a>
+<a href="#memories">Memories</a>
+<a href="#message">Message</a>
+</div>
+
+<audio id="music" src="song.mp3"></audio>
+
+<div id="site">
+
+<section id="about">
+<div class="box">
+<div class="cutouts">
+<img src="cutout1.jpg" class="cutout c1">
+<img src="cutout2.jpg" class="cutout c2">
+<img src="cutout3.jpg" class="cutout c3">
+<img src="cutout4.jpg" class="cutout c4">
+<img src="cutout5.jpg" class="cutout c5">
+</div>
+
+<h2>🤍 Everything about you</h2>
+<p>🐻 Ice Bear energy</p>
+<p>💧 water over everything</p>
+<p>🎮 valorant gamer</p>
+<p>🥙 pani puri lover</p>
+<p>🍉 watermelon >>>></p>
+<p>🐱 cat person</p>
+</div>
+</section>
+
+<section id="memories">
+<div class="box">
+
+<h2>📸 Moments</h2>
+
+<div class="gallery">
+
+<div class="imgBox">
+<img src="1.jpeg" onclick="openNote(this,1)">
+<div class="hoverNote">Wish I could hold your hands right now instead of seeing this photo again and again</div>
+</div>
+
+<div class="imgBox">
+<img src="2.jpeg" onclick="openNote(this,2)">
+<div class="hoverNote">Our last proper festival together before u left, tho ig it would be the only festival we will be celebrating together for 4 more years now</div>
+</div>
+
+<div class="imgBox">
+<img src="3.jpeg" onclick="openNote(this,3)">
+<div class="hoverNote">This was so random and cute, I still remember how the 3 of us were out for 2 hours just to have waffles</div>
+</div>
+
+<div class="imgBox">
+<img src="4.jpeg" onclick="openNote(this,4)">
+<div class="hoverNote">And this pic we took on your bday, I still keep it close to my heart</div>
+</div>
+
+<div class="imgBox">
+<img src="5.jpeg" onclick="openNote(this,5)">
+<div class="hoverNote">One of my favourite pics of you, Still remember the smile and excitement on your face when U saw the plushie</div>
+</div>
+
+<div class="imgBox">
+<img src="6.jpeg" onclick="openNote(this,6)">
+<div class="hoverNote">Them Muscles and smile don't be lying 😋</div>
+</div>
+
+<div class="imgBox">
+<img src="7.jpeg" onclick="openNote(this,7)">
+<div class="hoverNote">The day we went out together immediately after you neet lolz</div>
+</div>
+
+<div class="imgBox">
+<img src="8.jpeg" onclick="openNote(this,8)">
+<div class="hoverNote">This was also so cute and random, clicking pics in the building lobby</div>
+</div>
+
+<div class="imgBox">
+<img src="9.jpeg" onclick="openNote(this,9)">
+<div class="hoverNote">I miss our random grocery store visits, even if it's for one thing</div>
+</div>
+
+<div class="imgBox">
+<img src="10.jpeg" onclick="openNote(this,10)">
+<div class="hoverNote">And ofc, random candid pic 💜</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section id="message">
+<div class="box">
+
+<h2>💌</h2>
+
+<p>
+I know we’re far away, but that doesn’t really change anything.
+You’re still someone I think about randomly,
+someone I’d rather be annoying in person than over text,
+and someone I just... miss.
+</p>
+
+<p>Ice Bear would say: take care of Manz.</p>
+<p>I’d say the same 🤍</p>
+
+<div class="music-btns">
+<button onclick="music.play()">▶ Play</button>
+<button onclick="music.pause()">⏹ Stop</button>
+</div>
+
+</div>
+</section>
+
+</div>
+
+<!-- OVERLAY -->
+<div id="overlay" onclick="closeNote()">
+<img id="overlayImg">
+<div id="overlayText"></div>
+</div>
+
+<script>
+const intro1 = document.getElementById("intro1");
+const intro2 = document.getElementById("intro2");
+const site = document.getElementById("site");
+const nav = document.getElementById("nav");
+const music = document.getElementById("music");
+const bg2 = document.getElementById("bg2");
+
+function goIntro2(){
+intro1.style.display="none";
+intro2.style.display="flex";
+}
+
+function enterSite(){
+music.play();
+intro2.style.display="none";
+site.style.display="block";
+nav.style.display="flex";
+bg2.style.opacity="1";
+}
+
+const captions = {
+1:"Wish I could hold your hands right now instead of seeing this photo again and again",
+2:"Our last proper festival together before u left, tho ig it would be the only festival we will be celebrating together for 4 more years now",
+3:"This was so random and cute, I still remember how the 3 of us were out for 2 hours just to have waffles",
+4:"And this pic we took on your bday, I still keep it close to my heart",
+5:"One of my favourite pics of you, Still remember the smile and excitement on your face when U saw the plushie",
+6:"Them Muscles and smile don't be lying 😋",
+7:"The day we went out together immediately after you neet lolz",
+8:"This was also so cute and random, clicking pics in the building lobby",
+9:"I miss our random grocery store visits, even if it's for one thing",
+10:"And ofc, random candid pic 💜"
+};
+
+function openNote(img,num){
+document.getElementById("overlay").style.display="flex";
+document.getElementById("overlayImg").src=img.src;
+document.getElementById("overlayText").innerText=captions[num];
+}
+
+function closeNote(){
+document.getElementById("overlay").style.display="none";
+}
+</script>
+
+</body>
+</html>
